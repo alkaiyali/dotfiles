@@ -1,0 +1,15 @@
+# Reference copy of the Codex provider block for an OpenCode Go subscription.
+# `npx -y @opencode/console setup codex --go` writes the live file
+# (%USERPROFILE%\.codex\config.toml), including the machine-specific `auth`
+# command, the OpenCode Console hooks, and `[hooks.state]` approvals.
+# Don't copy this by hand on a new machine — run the setup command instead.
+model_provider = "opencode-console"
+model = "opencode-go/glm-5.3"
+
+[model_providers.opencode-console]
+name = "OpenCode Console"
+base_url = "https://opencode.ai/inference/openai/v1"
+wire_api = "responses"
+model_catalog_url = "https://opencode.ai/console/api/v2/codex/models"
+http_headers = { x-opencode-plugin = "opencode-console/0.1.18" }
+auth = { command = "C:\\Users\\Wayne\\.local\\share\\opencode-console\\cli\\opencode-console.exe", args = ["token", "--harness", "codex_cli_rs/0.180.0"], refresh_interval_ms = 240000, timeout_ms = 15000 }
