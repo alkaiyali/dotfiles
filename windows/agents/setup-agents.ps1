@@ -71,6 +71,30 @@ New-Item -ItemType Directory -Force $ocDst | Out-Null
 foreach ($name in 'opencode.jsonc', 'cli.json', 'tui.json') {
     Copy-Config (Join-Path $src "opencode\$name") (Join-Path $ocDst $name)
 }
+foreach ($name in 'qa-audit.md', 'qa-fix.md') {
+    Copy-Config (Join-Path $src "opencode\commands\$name") (Join-Path $ocDst "commands\$name")
+}
+
+# Shared skills live in dotfiles\skills and are junctioned into OpenCode's
+# global skills folder so edits in the repo apply live on every machine.
+$repoRoot = Split-Path -Parent (Split-Path -Parent $src)
+$skillsSrc = Join-Path $repoRoot 'skills'
+$skillsDst = Join-Path $ocDst 'skills'
+if (Test-Path -LiteralPath $skillsSrc) {
+    $existing = if (Test-Path -LiteralPath $skillsDst) { Get-Item -LiteralPath $skillsDst -Force } else { $null }
+    if ($null -eq $existing) {
+        New-Item -ItemType Junction -Path $skillsDst -Target $skillsSrc | Out-Null
+        Write-Host "  link  $skillsDst -> $skillsSrc"
+    } elseif ($existing.LinkType -eq 'Junction' -and $existing.Target -contains $skillsSrc) {
+        Write-Host "  ok    $skillsDst -> $skillsSrc"
+    } elseif ($existing.LinkType -eq 'Junction') {
+        Remove-Item -LiteralPath $skillsDst -Force
+        New-Item -ItemType Junction -Path $skillsDst -Target $skillsSrc | Out-Null
+        Write-Host "  relink $skillsDst -> $skillsSrc"
+    } else {
+        Write-Host "  SKIP  $skillsDst (exists as a real file/folder; move it aside and re-run)"
+    }
+}
 Write-Host '  note: cli.json / tui.json load the Orca OpenCode status plugin; Orca (or `orca agent hooks on`) creates the plugin files.'
 Write-Host '  note: opencode.jsonc has user-specific MCP paths (Blender Python, Roblox) — adjust if they live elsewhere.'
 

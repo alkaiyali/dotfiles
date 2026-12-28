@@ -93,6 +93,13 @@ for rel in "${!WINNER[@]}"; do
   link "$rel" "${WINNER[$rel]}"
 done
 
+# ---- shared agent skills: ~/.config/opencode/skills -> dotfiles/skills --------
+# Top-level folder (not a home/ layer) because OpenCode and the Windows agent
+# setup both point at the same checkout.
+if [ -d "$DOTFILES/skills" ]; then
+  link ".config/opencode/skills" "$DOTFILES/skills"
+fi
+
 # ---- desktop shortcut: Dock Settings (only when desktop icons are on) ---------
 # Copied (not symlinked) on purpose: the gvfs "trusted launcher" flag is stored
 # per-path, and ding can be flaky with symlinked .desktop entries.

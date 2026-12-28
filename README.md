@@ -44,7 +44,7 @@ change re-points our own symlinks; real files are never clobbered.
 
 | Path | Purpose |
 |---|---|
-| `home/` | Layer 0 — **ALL-OS** (starship.toml, .gitconfig). Always active. |
+| `home/` | Layer 0 — **ALL-OS** (starship.toml, .gitconfig, `.config/git/ignore` with `.qa-artifacts/`). Always active. |
 | `home-linux/` | Layer 1 — **Linux** (.bashrc + ble.sh, fontconfig, flatpak scripts). Active on Linux. |
 | `home-gnome/` | Layer 2 — **GNOME DE** (GNOME-specific configs). Active when GNOME is running. |
 | `home-kde/` | Layer 2 — **KDE DE** (KDE Connect config etc.). Active when KDE is running. |
@@ -68,7 +68,8 @@ change re-points our own symlinks; real files are never clobbered.
 | `packages.installed.txt` | Generated snapshot (never hand-edit); committed so drift shows up as a plain `git diff` |
 | `hardware/` | CPU-quarantine kit for the degraded core 1 (initramfs hook + systemd units + heartbeat) |
 | `powershell/` | Windows PowerShell 7 profile + `bootstrap-new-machine.ps1` (winget prereqs, modules, Defender exclusions). Lives at `Documents\PowerShell\` on Windows. Interactivity-gated PSReadLine (history inline predictions, Tab menu-complete, mistyped `cd` paths kept out of history), hand-rolled fzf Ctrl+R/Ctrl+T (no PSFzf), cached zoxide + starship (`--print-full-init`, transient prompt), fnm with a completion-preserving `cd` wrapper |
-| `windows/` | Windows-only app configs (`mpv`, `agents` — OpenCode config, Codex on OpenCode Go via Console, Orca hooks/bot). Copy `windows/mpv/*` into `%APPDATA%\mpv`; see `windows/mpv/README.md`. Agents: run `windows/agents/setup-agents.ps1`; see `windows/agents/README.md`. Search-indexing rule: `windows/search-exclusions.md` (exclude `C:\Users\Wayne\repos` as one parent, never per-repo). |
+| `skills/` | Personal agent skills (`grilling`, `grill-me`) shared by OpenCode, Claude and Codex. `install.sh` links it to `~/.config/opencode/skills`; `windows/agents/setup-agents.ps1` creates the same junction on Windows. Third-party/Orca-managed skills stay with their tools. |
+| `windows/` | Windows-only app configs (`mpv`, `agents` — OpenCode config + `/qa-audit` & `/qa-fix` commands, Codex on OpenCode Go via Console, Orca hooks/bot). Copy `windows/mpv/*` into `%APPDATA%\mpv`; see `windows/mpv/README.md`. Agents: run `windows/agents/setup-agents.ps1`; see `windows/agents/README.md`. Search-indexing rule: `windows/search-exclusions.md` (exclude `C:\Users\Wayne\repos` as one parent, never per-repo). |
 
 ## Shell: bash + ble.sh + starship + fzf
 

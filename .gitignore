@@ -3,3 +3,6 @@
 *.swo
 *~
 .DS_Store
+
+# QA audit artifacts (screenshots, traces, reports)
+.qa-artifacts/
