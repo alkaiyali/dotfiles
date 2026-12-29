@@ -71,8 +71,12 @@ New-Item -ItemType Directory -Force $ocDst | Out-Null
 foreach ($name in 'opencode.jsonc', 'cli.json', 'tui.json') {
     Copy-Config (Join-Path $src "opencode\$name") (Join-Path $ocDst $name)
 }
-foreach ($name in 'qa-audit.md', 'qa-fix.md') {
-    Copy-Config (Join-Path $src "opencode\commands\$name") (Join-Path $ocDst "commands\$name")
+foreach ($sub in 'commands', 'agents') {
+    $subSrc = Join-Path $src "opencode\$sub"
+    if (-not (Test-Path -LiteralPath $subSrc)) { continue }
+    Get-ChildItem -LiteralPath $subSrc -Filter '*.md' -File | ForEach-Object {
+        Copy-Config $_.FullName (Join-Path $ocDst "$sub\$($_.Name)")
+    }
 }
 
 # Shared skills live in dotfiles\skills and are junctioned into OpenCode's
